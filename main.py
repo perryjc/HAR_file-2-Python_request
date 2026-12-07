@@ -10,6 +10,14 @@ def har_2_txt(input_file):
     file_new = file.replace(".har", "_parsed.txt")
     return file_new
 
+# helper function to see if the request has a body
+def has_request_body(request_object):
+    http_method = request_object["method"]
+    if http_method in ["POST", "PUT", "PATCH"]:
+        return True
+    else:
+        return False
+
 # Code Reused from Base64Decode.py
 # allows the file to be called when lauching the script or as an input
 try:
@@ -42,12 +50,17 @@ har_text = f.read()
 def har_cleanup(har_text):
     har_dict = json.loads(har_text)
     request_object = har_dict["log"]["entries"][0]["request"]
-    response_object = har_dict["log"]["entries"][0]["response"]
-    return request_object, response_object
+    return request_object
 
 # Main parse function 
 def parse_headers(har_text):
     return "balls"
+
+# function exictuion 
+request_object = har_cleanup(har_text)
+
+# will be true if the request has a body, otherwise false
+request_body = has_request_body(request_object)
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
 output_text = parse_headers(har_text)
