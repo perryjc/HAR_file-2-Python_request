@@ -11,6 +11,7 @@ def har_2_txt(input_file):
     return file_new
 
 # helper function to see if the request has a body
+# will be true if the request has a body, otherwise false
 def has_request_body(request_object):
     http_method = request_object["method"]
     if http_method in ["POST", "PUT", "PATCH"]:
@@ -52,6 +53,14 @@ def har_cleanup(har_text):
     request_object = har_dict["log"]["entries"][0]["request"]
     return request_object
 
+def parse_constants(request_object):
+    http_method = request_object["method"]
+    url = request_object["url"]
+    parts = url.split("/", 3)
+    root_site = "/".join(parts[:3])
+    endpoint = "/" + parts[3] if len(parts) > 3 else "/"
+    return http_method, url, root_site, endpoint
+
 # Main parse function 
 def parse_headers(har_text):
     return "balls"
@@ -59,7 +68,8 @@ def parse_headers(har_text):
 # function exictuion 
 request_object = har_cleanup(har_text)
 
-# will be true if the request has a body, otherwise false
+http_method, url, root_site, endpoint = parse_constants(request_object)
+
 request_body = has_request_body(request_object)
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
