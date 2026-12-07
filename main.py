@@ -27,14 +27,16 @@ except IndexError:
 
 # parses for original filename and ensures that input file is .txt
 new_file = har_2_txt(file)
-
 # reads inputed file and places it into a veriable
 f = open(file)
 har_text = f.read()
 
+# Main parse function 
+def parse_headers(har_text):
+    return "balls"
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
-output_text = #main parse function (might parse multiple things with diffrent functions and then combine)
+output_text = parse_headers(har_text)
 
 # creates and opens new file
 imagebytes = open(new_file, 'w')
