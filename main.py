@@ -76,16 +76,19 @@ def parse_headers(request_object):
     request_headers = {header["name"]: header["value"] for header in headers}
     return request_headers
 
+def parse_body(request_object):
+    request_body = request_object["postData"]["text"]
+    return request_body
 
 # function exictuion 
 request_object = har_cleanup(har_text)
 http_method, root_site, endpoint = parse_constants(request_object)
 request_headers = parse_headers(request_object)
-
-has_body = has_request_body(request_object)
+if has_request_body(request_object):
+    request_body = parse_body(request_object)
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
-output_text = parse_headers(har_text)
+# output_text = parse_headers(har_text)
 # uncomment to accually write new file
 # make_output_file(new_file, output_text)
 
@@ -93,3 +96,6 @@ output_text = parse_headers(har_text)
 print("HTTP Method:", http_method)
 print("Site URL:", root_site)
 print("Endpoint:", endpoint)
+print("Request Headers:", json.dumps(request_headers, indent=4))
+if has_request_body(request_object):
+    print("Request Body:", request_body)
