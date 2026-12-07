@@ -1,0 +1,44 @@
+import requests
+import json
+import sys
+
+# Function to make output file name from the inputed file name
+def har_2_txt(input_file):
+    # see "file_id.py" for the line by line
+    file = input_file
+    # file.har -> file_parsed.txt
+    file_new = file.replace(".har", "_parsed.txt")
+    return file_new
+
+# Code Reused from Base64Decode.py
+# allows the file to be called when lauching the script or as an input
+try:
+    file = sys.argv[1]
+except IndexError:
+    file = input("Enter name of the file you would like to parse (or hit `enter` to exit): ")
+    # if input is empty or nothing, script ends early, otherwise it continues
+    if(file == "" or not file):
+        print("")
+        print("File not found. Exiting script.")
+        sys.exit()
+    else:
+        print("")
+        print("Parsing file...")
+
+# parses for original filename and ensures that input file is .txt
+new_file = har_2_txt(file)
+
+# reads inputed file and places it into a veriable
+f = open(file)
+har_text = f.read()
+
+
+# FINAL CODE TO MAKE AND WRITE OUTPUT FILE
+output_text = #main parse function (might parse multiple things with diffrent functions and then combine)
+
+# creates and opens new file
+imagebytes = open(new_file, 'w')
+# writes the bytes to the new file
+imagebytes.write(output_text)
+# closes file
+imagebytes.close()
