@@ -38,6 +38,13 @@ har_text = f.read()
 # `parse_body` - Checks if the request has a body (like POST or PUT) and parses it, returns a dictionary
 # `final_output` - combines all outputs into a single string to print
 
+# har_cleanup function
+def har_cleanup(har_text):
+    har_dict = json.loads(har_text)
+    request_object = har_dict["log"]["entries"][0]["request"]
+    response_object = har_dict["log"]["entries"][0]["response"]
+    return request_object, response_object
+
 # Main parse function 
 def parse_headers(har_text):
     return "balls"
