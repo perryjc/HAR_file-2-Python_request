@@ -31,6 +31,13 @@ new_file = har_2_txt(file)
 f = open(file)
 har_text = f.read()
 
+# Parseing fuction key:
+# `har_cleanup` - removes unessassary data, like responce and other info
+# `parse_constants` - parses Method, URL, timestamp, and endpoint
+# `parse_headers` - parses headers and values, returns a dictionary 
+# `parse_body` - Checks if the request has a body (like POST or PUT) and parses it, returns a dictionary
+# `final_output` - combines all outputs into a single string to print
+
 # Main parse function 
 def parse_headers(har_text):
     return "balls"
