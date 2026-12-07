@@ -76,9 +76,6 @@ def parse_headers(request_object):
     request_headers = {header["name"]: header["value"] for header in headers}
     return request_headers
 
-# Main parse function 
-def parse_headers(har_text):
-    return "balls"
 
 # function exictuion 
 request_object = har_cleanup(har_text)
