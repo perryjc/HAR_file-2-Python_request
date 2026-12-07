@@ -19,6 +19,14 @@ def has_request_body(request_object):
     else:
         return False
 
+def make_output_file(new_file, output_text):
+    # creates and opens new file
+    imagebytes = open(new_file, 'w')
+    # writes the bytes to the new file
+    imagebytes.write(output_text)
+    # closes file
+    imagebytes.close()
+
 # Code Reused from Base64Decode.py
 # allows the file to be called when lauching the script or as an input
 try:
@@ -59,7 +67,7 @@ def parse_constants(request_object):
     parts = url.split("/", 3)
     root_site = "/".join(parts[:3])
     endpoint = "/" + parts[3] if len(parts) > 3 else "/"
-    return http_method, url, root_site, endpoint
+    return http_method, root_site, endpoint
 
 # Main parse function 
 def parse_headers(har_text):
@@ -68,16 +76,16 @@ def parse_headers(har_text):
 # function exictuion 
 request_object = har_cleanup(har_text)
 
-http_method, url, root_site, endpoint = parse_constants(request_object)
+http_method, root_site, endpoint = parse_constants(request_object)
 
 request_body = has_request_body(request_object)
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
 output_text = parse_headers(har_text)
 
-# creates and opens new file
-imagebytes = open(new_file, 'w')
-# writes the bytes to the new file
-imagebytes.write(output_text)
-# closes file
-imagebytes.close()
+# make_output_file(new_file, output_text)
+
+# DEBUG PRINTS (remove when done)
+print("HTTP Method:", http_method)
+print("Site URL:", root_site)
+print("Endpoint:", endpoint)
