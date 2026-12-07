@@ -80,22 +80,29 @@ def parse_body(request_object):
     request_body = request_object["postData"]["text"]
     return request_body
 
+def final_output(http_method, root_site, endpoint, request_headers, request_body=None):
+    output_text = f"http_method = {http_method}\n"
+    output_text += f"url = {root_site}\n"
+    output_text += f"endpoint = {endpoint}\n"
+    output_text += "\n"
+    output_text += "request_headers = {\n"
+    for header, value in request_headers.items():
+        output_text += f"{header}: {value}\n"
+    if request_body:
+        output_text += f"request_body =\n{request_body}\n"
+    return output_text
+
 # function exictuion 
 request_object = har_cleanup(har_text)
 http_method, root_site, endpoint = parse_constants(request_object)
 request_headers = parse_headers(request_object)
 if has_request_body(request_object):
     request_body = parse_body(request_object)
-
+final_output_text = final_output(http_method, root_site, endpoint, request_headers, request_body if has_request_body(request_object) else None)
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
 # output_text = parse_headers(har_text)
 # uncomment to accually write new file
 # make_output_file(new_file, output_text)
 
 # DEBUG PRINTS (remove when done)
-print("HTTP Method:", http_method)
-print("Site URL:", root_site)
-print("Endpoint:", endpoint)
-print("Request Headers:", json.dumps(request_headers, indent=4))
-if has_request_body(request_object):
-    print("Request Body:", request_body)
+print(final_output_text)
