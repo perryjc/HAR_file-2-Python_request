@@ -1,3 +1,5 @@
+from wsgiref import headers
+
 import requests
 import json
 import sys
@@ -69,20 +71,25 @@ def parse_constants(request_object):
     endpoint = "/" + parts[3] if len(parts) > 3 else "/"
     return http_method, root_site, endpoint
 
+def parse_headers(request_object):
+    headers = request_object["headers"]
+    request_headers = {header["name"]: header["value"] for header in headers}
+    return request_headers
+
 # Main parse function 
 def parse_headers(har_text):
     return "balls"
 
 # function exictuion 
 request_object = har_cleanup(har_text)
-
 http_method, root_site, endpoint = parse_constants(request_object)
+request_headers = parse_headers(request_object)
 
-request_body = has_request_body(request_object)
+has_body = has_request_body(request_object)
 
 # FINAL CODE TO MAKE AND WRITE OUTPUT FILE
 output_text = parse_headers(har_text)
-
+# uncomment to accually write new file
 # make_output_file(new_file, output_text)
 
 # DEBUG PRINTS (remove when done)
